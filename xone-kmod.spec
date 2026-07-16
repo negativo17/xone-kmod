@@ -5,12 +5,13 @@
 
 Name:           xone-kmod
 Version:        0.5.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories
 License:        GPLv2
 URL:            https://github.com/dlundqvist/xone
 
 Source0:        %{url}/archive/v%{version}.tar.gz#/xone-%{version}.tar.gz
+Patch0:         https://github.com/antheas/xone/commit/9053b2a0f66f948357a9c79fb41c284162a24688.patch
 
 # Get the needed BuildRequires (in parts depending on what we build for):
 BuildRequires:  kmodtool
@@ -52,6 +53,9 @@ done
 %{?akmod_install}
 
 %changelog
+* Thu Jul 16 2026 Simone Caronni <negativo17@gmail.com> - 0.5.8-2
+- Do not override xpad for wired use case.
+
 * Tue Mar 17 2026 Simone Caronni <negativo17@gmail.com> - 0.5.8-1
 - Update to 0.5.8.
 
