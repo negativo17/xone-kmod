@@ -3,9 +3,12 @@
 
 %global debug_package %{nil}
 
+# Install the matching flavor of the other controller drivers:
+%global AkmodsBuildRequires akmod-xpadneo, akmod-xpad-noone
+
 Name:           xone-kmod
 Version:        0.6.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories
 License:        GPLv2
 URL:            https://github.com/dlundqvist/xone
@@ -37,10 +40,9 @@ for kernel_version in %{?kernel_versions}; do
 done
 
 %build
-# Dongle only, leave wired controllers to xpad:
 for kernel_version in %{?kernel_versions}; do
     pushd _kmod_build_${kernel_version%%___*}/
-        %make_build -C "${kernel_version##*___}" M=$(pwd) VERSION="v%{version}" XONE_WIRED=0 modules
+        %make_build -C "${kernel_version##*___}" M=$(pwd) VERSION="v%{version}" modules
     popd
 done
 
@@ -53,6 +55,10 @@ done
 %{?akmod_install}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.6.0-2
+- Enable xone_wired again, xpad is replaced by xpad-noone.
+- Require akmod-xpadneo and akmod-xpad-noone.
+
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.6.0-1
 - Update to 0.6.0.
 - Replace the wired removal patch with the upstream dongle only option.
