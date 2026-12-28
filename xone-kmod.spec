@@ -7,7 +7,7 @@
 %global AkmodsBuildRequires akmod-xpadneo, akmod-xpad-noone
 
 Name:           xone-kmod
-Version:        0.6.1
+Version:        0.6.2
 Release:        1%{?dist}
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories
 License:        GPLv2
@@ -55,6 +55,9 @@ done
 %{?akmod_install}
 
 %changelog
+* Mon Dec 28 2026 Simone Caronni <negativo17@gmail.com> - 0.6.2-1
+- Update to 0.6.2.
+
 * Fri Dec 25 2026 Simone Caronni <negativo17@gmail.com> - 0.6.1-1
 - Update to 0.6.1.
 
